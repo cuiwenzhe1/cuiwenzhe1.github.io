@@ -1,0 +1,283 @@
+:root {
+  color-scheme: dark;
+  --page-ink: #090f17;
+  --paper: #f0eee6;
+  --muted: #bccbc6;
+  --focus: #a9e8d2;
+  --gallery-width: 76rem;
+  --gallery-gutter: clamp(1.5rem, 6vw, 5rem);
+  font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+  color: var(--paper);
+  background: var(--page-ink);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, p { margin: 0; }
+body {
+  container-type: inline-size;
+  background: radial-gradient(ellipse at 68% 0, #182538, transparent 41rem);
+}
+
+.gallery-page {
+  width: min(var(--gallery-width), calc(100% - 2 * var(--gallery-gutter)));
+  margin-inline: auto;
+  padding-bottom: 3.5rem;
+}
+
+.gallery-header {
+  --nav-gutter: clamp(1.6rem, 4vw, 4rem);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  min-height: clamp(7rem, 13vh, 9rem);
+  padding-inline: var(--nav-gutter);
+}
+.gallery-sky {
+  position: absolute;
+  inset: 0 0 -1.8rem;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(#000 0 56%, transparent);
+  background:
+    radial-gradient(circle at 3% 25%, #c8dbfa8a 0 .75px, transparent 1.8px),
+    radial-gradient(circle at 9% 62%, #b8e7ee87 0 .9px, transparent 1.8px),
+    radial-gradient(circle at 14% 30%, #e2edff70 0 1px, transparent 2px),
+    radial-gradient(circle at 20% 12%, #cbdcff6b 0 .7px, transparent 1.55px),
+    radial-gradient(circle at 26% 58%, #a8c4ff6d 0 .8px, transparent 1.75px),
+    radial-gradient(circle at 31% 26%, #d6e8ff9e 0 1px, transparent 2.15px),
+    radial-gradient(circle at 37% 14%, #d0f4ff76 0 .7px, transparent 1.6px),
+    radial-gradient(circle at 42% 69%, #cbdcff66 0 .85px, transparent 2px),
+    radial-gradient(circle at 49% 16%, #e0ecff8a 0 1px, transparent 2px),
+    radial-gradient(circle at 56% 75%, #b2e4f76f 0 .9px, transparent 1.8px),
+    radial-gradient(circle at 62% 22%, #e4e9ff9c 0 .9px, transparent 1.9px),
+    radial-gradient(circle at 69% 57%, #c4daff87 0 .95px, transparent 1.9px),
+    radial-gradient(circle at 74% 13%, #d8eaffad 0 1px, transparent 2.1px),
+    radial-gradient(circle at 80% 42%, #caebfa87 0 .75px, transparent 1.8px),
+    radial-gradient(circle at 86% 20%, #c8d9ff8d 0 .75px, transparent 1.75px),
+    radial-gradient(circle at 93% 58%, #d7e4ff98 0 .9px, transparent 1.95px),
+    radial-gradient(circle at 97% 26%, #a8d0ee80 0 .8px, transparent 1.8px);
+}
+.gallery-sky::before {
+  content: "";
+  position: absolute;
+  inset: -3.2rem 6% 8%;
+  background:
+    radial-gradient(ellipse 32% 28% at 43% 50%, #7b76bb5c, transparent 91%),
+    radial-gradient(ellipse 34% 32% at 67% 43%, #509bbe54, transparent 88%),
+    radial-gradient(ellipse 23% 22% at 79% 32%, #6c91c03d, transparent 92%);
+  filter: blur(13px);
+  transform: rotate(-4deg);
+}
+.gallery-heading {
+  display: flex;
+  align-items: center;
+  gap: .82rem;
+  margin-inline-start: calc(max(var(--gallery-gutter), (100cqw - var(--gallery-width)) / 2) - var(--nav-gutter));
+  font-size: 1.45rem;
+  font-weight: 650;
+  letter-spacing: .1em;
+  white-space: nowrap;
+}
+.gallery-heading::before {
+  content: "";
+  flex: none;
+  width: .64rem;
+  height: .64rem;
+  background: var(--focus);
+  transform: rotate(45deg);
+}
+.gallery-motto {
+  color: #e8e9f4;
+  font: 500 clamp(1rem, 1.3vw, 1.35rem)/1.65 "Noto Serif CJK SC", "Songti SC", SimSun, serif;
+  letter-spacing: .115em;
+  text-align: center;
+  text-shadow: 0 0 1.5rem #a0b4f35a;
+}
+.gallery-nav {
+  display: flex;
+  justify-self: end;
+  align-items: center;
+  gap: clamp(.85rem, 2vw, 2rem);
+  font-size: .9rem;
+  white-space: nowrap;
+}
+.gallery-nav a { color: #cbd9ea; text-decoration: none; }
+.gallery-nav a:last-child {
+  padding: .53rem .74rem;
+  border: 1px solid #bdd1ed53;
+  border-radius: .18rem;
+}
+.gallery-nav a:hover { color: #fcfbff; text-decoration: underline; text-underline-offset: .26em; }
+.gallery-nav a:focus-visible {
+  outline: 2px solid #c4d7ff;
+  outline-offset: .24rem;
+}
+
+.poster-list {
+  display: grid;
+  gap: clamp(1.7rem, 5vh, 3.25rem);
+}
+.poster {
+  --poster-accent: #a5e3cf;
+  --poster-core: #0c2225;
+  --poster-edge: #0a1518;
+  scroll-margin-top: 1.25rem;
+}
+.poster--aurora {
+  --poster-accent: #bac9fb;
+  --poster-core: #17213b;
+  --poster-edge: #101522;
+}
+.poster--dusk {
+  --poster-accent: #d2ab83;
+  --poster-core: #2b2631;
+  --poster-edge: #171720;
+}
+.poster-frame {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  aspect-ratio: 16 / 9;
+  color: inherit;
+  text-decoration: none;
+}
+.poster-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 50%;
+  z-index: -1;
+  width: 100cqw;
+  translate: -50% 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 73% 40%, color-mix(in srgb, var(--poster-accent) 31%, transparent), transparent 58%),
+    radial-gradient(ellipse at 15% 62%, color-mix(in srgb, var(--poster-accent) 12%, transparent), transparent 52%),
+    linear-gradient(108deg, var(--poster-edge) 19%, var(--poster-core) 71%, var(--poster-edge));
+  mask-image: linear-gradient(90deg, transparent, #000 24%, #000 77%, transparent);
+}
+.poster-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  border-block: 1px solid color-mix(in srgb, var(--poster-accent) 27%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+}
+.poster-link:focus-visible {
+  outline: 2px solid var(--poster-accent);
+  outline-offset: .35rem;
+}
+.poster-art {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.poster-art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(0deg, transparent calc(100% - 1px), #b6dfd626 0),
+    linear-gradient(90deg, transparent calc(100% - 1px), #b6dfd626 0);
+  background-size: 4rem 4rem;
+  mask-image: radial-gradient(ellipse at 77% 44%, #000 15%, transparent 69%);
+}
+.poster-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, var(--poster-edge) 0%, color-mix(in srgb, var(--poster-edge) 68%, transparent) 31%, transparent 66%),
+    linear-gradient(0deg, var(--page-ink) 0%, transparent 30%);
+}
+.poster-image {
+  position: absolute;
+  display: block;
+  right: -1.5%;
+  bottom: -8%;
+  width: 60%;
+  height: auto;
+  mask-image: linear-gradient(180deg, #000 72%, transparent 99%);
+}
+.poster-art--scene .poster-image {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mask-image: none;
+}
+.poster-light {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0;
+  background: linear-gradient(115deg, transparent 43%, #c6faf02a 52%, transparent 61%);
+}
+.poster-copy {
+  position: relative;
+  z-index: 2;
+  width: 57%;
+  padding-left: clamp(1.7rem, 6.3vw, 6rem);
+}
+.poster-name {
+  font-size: clamp(3.1rem, 7.9vw, 9.1rem);
+  line-height: .86;
+  letter-spacing: -.072em;
+  font-weight: 790;
+  text-shadow: 0 .15rem 1.6rem #09141658;
+}
+.poster-name span { color: var(--poster-accent); }
+.poster--aurora .poster-name, .poster--dusk .poster-name {
+  font-size: clamp(2.6rem, 5.1vw, 5.5rem);
+  letter-spacing: .045em;
+}
+.poster-intro {
+  max-width: 28rem;
+  margin-top: clamp(1.05rem, 2.15vw, 1.8rem);
+  color: var(--muted);
+  font-size: clamp(1rem, 1.47vw, 1.35rem);
+  line-height: 1.6;
+}
+.poster-action {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  margin-top: clamp(1.3rem, 2.4vw, 2.1rem);
+  padding: .7rem 1rem;
+  border: 1px solid var(--poster-accent);
+  border-radius: .17rem;
+  color: var(--poster-accent);
+  background: #07141680;
+  font-size: .93rem;
+}
+.poster-action::before {
+  content: "";
+  width: .26rem;
+  height: .85rem;
+  background: currentColor;
+}
+.poster-link:hover .poster-action, .poster-link:focus-visible .poster-action {
+  color: #071416;
+  background: var(--poster-accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .poster.is-in-view .poster-image { animation: develop-portrait .9s cubic-bezier(.18,.65,.26,1) both; }
+  .poster.is-in-view .poster-light { animation: pass-sweep .88s ease-out both; }
+}
+@keyframes develop-portrait {
+  from { clip-path: inset(0 0 0 32%); opacity: .38; transform: translateX(2%); }
+  to { clip-path: inset(0); opacity: 1; transform: translateX(0); }
+}
+@keyframes pass-sweep {
+  0% { opacity: 0; transform: translateX(38%); }
+  30% { opacity: .8; }
+  100% { opacity: 0; transform: translateX(-54%); }
+}

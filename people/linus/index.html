@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="沿着 Linux 内核和 Git 的诞生，阅读 Linus Torvalds 的故事。">
+  <title>Linus Torvalds · 人物志</title>
+  <link rel="stylesheet" href="../linus.css">
+  <link rel="preload" as="image" href="../assets/linus-portrait.webp">
+  <script defer src="../assets/vendor/gsap.min.js"></script>
+  <script defer src="../assets/vendor/ScrollTrigger.min.js"></script>
+  <script defer src="../linus.js"></script>
+  <script defer src="../matrix-rain.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="../index.html#linus" aria-label="返回人物志"><span aria-hidden="true"></span> 人物志</a>
+    <nav aria-label="章节">
+      <a href="#linux">Linux</a>
+      <a href="#git">Git</a>
+      <a href="#contributions">贡献记录</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="intro" aria-labelledby="name">
+      <div class="hero-stage">
+        <div class="stage-light" aria-hidden="true"></div>
+        <div class="stage-grid" aria-hidden="true"></div>
+        <canvas class="hero-code hero-code--far" data-rain="far" aria-hidden="true"></canvas>
+        <div class="hero-emblems" aria-hidden="true">
+          <div class="emblem emblem--linux"><img src="../assets/tux.svg" alt=""><span>Linux / 1991</span></div>
+          <div class="emblem emblem--git"><img src="../assets/git.png" alt=""><span>Git / 2005</span></div>
+        </div>
+        <figure class="handoff-projection" aria-hidden="true">
+          <img src="../assets/github-contributions.png" width="1501" height="873" decoding="async" fetchpriority="low" alt="">
+        </figure>
+        <figure class="hero-portrait">
+          <div class="portrait-art">
+            <img src="../assets/linus-portrait.webp" width="1254" height="1254" alt="Linus Torvalds 在 LinuxCon Europe 的半身肖像，经抠像与打光处理" fetchpriority="high">
+          </div>
+        </figure>
+        <canvas class="hero-code hero-code--near" data-rain="near" aria-hidden="true"></canvas>
+        <div class="hero-copy">
+          <p class="hero-role">Linux 之父</p>
+          <h1 id="name" lang="en">Linus<br>Torvalds<span>.</span></h1>
+          <p class="hero-lede">一个爱好项目，为什么会走向世界？</p>
+          <a class="read-link" href="#why"><span aria-hidden="true"></span>开始阅读</a>
+        </div>
+        <div class="handoff" aria-hidden="true">
+          <span class="eyebrow">COMP.OS.MINIX</span>
+          <span class="handoff-year">1991<span>.</span></span>
+          <p lang="en">just a hobby<span class="cursor"></span></p>
+          <span class="handoff-caption">开源精神与开源社区是最接近共产主义的地方</span>
+        </div>
+        <p class="portrait-note">LinuxCon Europe · 2014</p>
+      </div>
+    </section>
+
+    <section class="story" aria-label="Linus 的故事">
+      <article class="essay" id="why" aria-labelledby="why-title">
+        <h2 id="why-title">why is 林纳斯</h2>
+        <p class="essay-lede">林纳斯·托瓦兹，想到的一个细节是他为什么写 Git。手头那套工具用不了了，内核还有一堆补丁等着合，他就自己写了一套。回头看 Linux 的开头也差不多。先把手里的麻烦解决了，做出一个能用的东西，再放出去让别人试。我想学的是这个做事的办法。</p>
+        <p>林纳斯 1969 年底出生在赫尔辛基。他外公教统计学，买过一台 Commodore VIC-20。林纳斯十来岁就用它写 BASIC，后来又学着直接写 6502 机器码。那时候想弄明白一条指令怎么跑，他可以自己写一段，马上试。</p>
+        <p>到赫尔辛基大学读计算机后，他买了一台 386，用上了 Minix。他想用自己的电脑连学校的机器看新闻组，就动手写了个终端仿真器。终端能用了，又想把下载的东西存下来，于是得让程序认得磁盘上的文件系统。一个问题接一个问题，写着写着，手上的东西已经有了内核的样子。</p>
+        <p class="essay-sources"><a href="https://computerhistory.org/profile/linus-torvalds/">生平档案</a><a href="https://www.computing.co.uk/interview/2230892/linus-torvalds-interview-from-vic20-to-raspberry-pi">林纳斯自述</a></p>
+      </article>
+
+      <article class="chapter" id="linux">
+        <div class="chapter-copy">
+          <time datetime="1991">1991</time>
+          <h2>「只是个爱好」</h2>
+          <p>8 月，21 岁的林纳斯在 comp.os.minix 发了个帖。我挺喜欢他最后问的那句话，大意是大家用 Minix 时还希望它有什么功能。9 月，Linux 0.01 的源码放了出来。谁有兴趣，已经可以下载回去自己试了。</p>
+          <a class="text-link" href="https://www.cs.cmu.edu/~awb/linux.history.html">读 Linus 的帖子</a>
+        </div>
+        <figure class="chapter-visual terminal">
+          <div class="terminal-title">comp.os.minix <span>25 AUG 1991</span></div>
+          <blockquote lang="en" class="terminal-quote"><span aria-hidden="true">$ </span>“just a hobby, won't be big and professional like gnu”<span class="cursor" aria-hidden="true"></span></blockquote>
+          <div class="terminal-release"><strong>linux-0.01.tar.Z</strong><span>内核源码发布</span></div>
+          <figcaption>原帖节选 · <a href="https://www.kernel.org/pub/linux/kernel/Historic/old-versions/RELNOTES-0.01">Linux 0.01 发布说明</a></figcaption>
+        </figure>
+      </article>
+
+      <article class="chapter chapter--license" id="gpl">
+        <div class="chapter-copy">
+          <time datetime="1992">1992</time>
+          <h2>源码发出去以后</h2>
+          <p>0.01 已经能下载源码，附带的条款还限制收费分发。到 0.12，林纳斯在发布说明里提出改用 GNU 的许可规则，准备去掉这条限制。有人要补驱动，有人只想修自己碰到的一个 Bug，大家都可以拿到源码，按许可改好再分发。</p>
+          <a class="text-link" href="https://kernel.googlesource.com/pub/scm/linux/kernel/git/nico/archive/%2B/refs/tags/v0.12">读 0.12 发布说明</a>
+        </div>
+        <figure class="chapter-visual license-visual">
+          <div class="license-shift">
+            <span>Linux 0.12</span><span class="license-rule" aria-hidden="true"></span><strong>GNU GPL</strong>
+          </div>
+          <ul class="license-actions"><li>查看源码</li><li>修改代码</li><li>按许可分发</li></ul>
+          <figcaption>0.12 发布说明宣布了许可变更计划。</figcaption>
+        </figure>
+      </article>
+
+      <article class="chapter" id="git">
+        <div class="chapter-copy">
+          <img class="git-watermark" src="../assets/git.png" width="383" height="383" alt="" aria-hidden="true" loading="lazy">
+          <time datetime="2005">2005</time>
+          <h2>补丁还得接着合</h2>
+          <p>后来 Linux 用进了机房，IBM、Intel 等公司也参与进来。小项目漏掉一个补丁，还能转头问同伴。Linux 的补丁来自世界各地，得知道是谁改了哪里，出问题后怎么退回去。<a class="inline-source" href="https://www.linuxfoundation.org/blog/how-does-the-linux-foundation-work-and-what-does-it-do">Linux 基金会回顾</a></p>
+          <p>2005 年，BitKeeper 停止为内核团队提供免费使用，他们需要换工具。林纳斯动手做了 Git。工程师先在自己的仓库里留好每次修改的记录，另一边的改动准备妥当了，两边再合到一起。Git 最初要处理的就是眼下这件事。</p>
+          <a class="text-link" href="https://git-scm.com/book/en/v2/Getting-Started-A-Short-History-of-Git">读 Git 官方历史</a>
+        </div>
+        <figure class="chapter-visual git-visual">
+          <div class="demo-heading">分支与合并</div>
+          <div class="commit-map" aria-hidden="true">
+            <span class="commit-label main-label">main</span><span class="commit-label side-label">feature</span>
+            <span class="commit-stroke main-track"></span><span class="commit-stroke side-track"></span>
+            <span class="commit-stroke fork-track"></span><span class="commit-stroke join-track"></span>
+            <i class="commit-dot dot-start"></i><i class="commit-dot dot-main"></i>
+            <i class="commit-dot dot-side-first"></i><i class="commit-dot dot-side-last"></i><i class="commit-dot dot-merge"></i>
+            <span class="merge-label">merge</span>
+          </div>
+          <figcaption>从一个提交分出两路，最后在合并提交处汇合。图为原理演示。</figcaption>
+        </figure>
+      </article>
+
+      <article class="essay" id="maintenance" aria-labelledby="maintenance-title">
+        <h2 id="maintenance-title">项目做久了，得有人接着改</h2>
+        <p>后来，Android 也用上了 Linux 内核。同一个项目能从机房走进手机，靠的是很多人做那些平时看不到的活。补一个驱动，查一次回归，或者把一份改动退回去，跟作者讲清楚哪儿会出问题。愿意做这些事的人多了，内核才能继续往前走。</p>
+        <p>林纳斯在邮件列表里的话有时很伤人。2018 年他在发布邮件里向被自己的言行伤害的人道歉，也决定暂时停下维护工作。这段我也想留下。一个项目需要有人较真，也需要让后来的人愿意开口、愿意交下一份补丁。</p>
+        <p class="essay-sources"><a href="https://source.android.com/docs/core/architecture/kernel/android-common">Android 内核文档</a><a href="https://lkml.iu.edu/hypermail/linux/kernel/1809.2/00117.html">2018 年发布邮件</a></p>
+      </article>
+
+      <article class="chapter chapter--snapshot" id="contributions">
+        <div class="chapter-copy">
+          <time datetime="2026">2026 · 截图记录</time>
+          <h2>那封帖子之后</h2>
+          <p>这张截图里，林纳斯的 GitHub 主页过去一年有 4,040 次贡献。我放它在这里，是因为 1991 年那封帖子已经过去很久，发帖的人还在和别人一起改代码。</p>
+          <a class="text-link" href="https://github.com/torvalds">查看 @torvalds</a>
+        </div>
+        <figure class="chapter-visual screenshot-visual">
+          <a class="snapshot-link" href="../assets/github-contributions.png" aria-label="查看 GitHub 贡献记录原图">
+            <span class="snapshot-crop">
+              <img src="../assets/github-contributions.png" width="1501" height="873" loading="lazy" decoding="async" alt="截图中 Linus Torvalds 过去一年的 GitHub 贡献日历，共 4,040 次贡献">
+              <span class="snapshot-sweep" aria-hidden="true"></span>
+            </span>
+            <span class="snapshot-toolbar"><span>GitHub · torvalds</span><span>查看原图</span></span>
+          </a>
+          <figcaption>用户提供的 GitHub 主页截图，数字以截图时为准。</figcaption>
+        </figure>
+      </article>
+    </section>
+  </main>
+
+  <dialog class="snapshot-dialog" aria-labelledby="snapshot-title">
+    <form method="dialog" class="snapshot-dialog-header"><span id="snapshot-title">GitHub 贡献记录原图</span><button type="submit">关闭</button></form>
+    <img alt="Linus Torvalds 的完整 GitHub 主页截图">
+  </dialog>
+
+  <footer class="site-footer">
+    <div><span>人物志</span><a href="#top">回到开场</a></div>
+    <p>肖像为 <a href="https://commons.wikimedia.org/wiki/File:LinuxCon_Europe_Linus_Torvalds_05.jpg">Krd 摄于 LinuxCon Europe 2014 的原照</a>，经 AI 辅助抠像和调色，沿用 <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>。<a href="https://commons.wikimedia.org/wiki/File:Tux.svg">Tux</a> 由 Larry Ewing 使用 The GIMP 创作。<a href="https://git-scm.com/community/logos">Git 标志</a>由 Jason Long 创作，CC BY 3.0。</p>
+  </footer>
+</body>
+</html>
