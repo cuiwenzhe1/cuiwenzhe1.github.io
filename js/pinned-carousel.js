@@ -14,10 +14,8 @@
     if (!controls) return;
 
     const slides = [...carousel.querySelectorAll('.pinned-slide')];
-    const previous = controls.querySelector('.pinned-prev');
-    const next = controls.querySelector('.pinned-next');
+    const dots = [...controls.querySelectorAll('.pinned-dot')];
     const toggle = controls.querySelector('.pinned-toggle');
-    const count = controls.querySelector('.pinned-count');
     const cleanup = new AbortController();
     let current = 0;
     let timer;
@@ -37,17 +35,21 @@
       timer = setTimeout(() => turn(1), 5500);
     }
 
-    function turn(direction, manual = false) {
-      if (moving) return;
+    function turn(direction) {
+      show((current + direction + slides.length) % slides.length, direction);
+    }
+
+    function show(index, direction = Math.sign(index - current)) {
+      if (moving || index === current) return;
       clearTimeout(timer);
       const outgoing = slides[current];
-      current = (current + direction + slides.length) % slides.length;
+      dots[current].removeAttribute('aria-current');
+      current = index;
+      dots[current].setAttribute('aria-current', 'true');
       const incoming = slides[current];
       outgoing.inert = true;
       incoming.inert = false;
       incoming.hidden = false;
-      count.setAttribute('aria-live', manual ? 'polite' : 'off');
-      count.textContent = `${current + 1} / ${slides.length}`;
 
       function finish() {
         outgoing.hidden = true;
@@ -71,8 +73,7 @@
       schedule();
     }
 
-    previous.addEventListener('click', () => turn(-1, true));
-    next.addEventListener('click', () => turn(1, true));
+    dots.forEach((dot, index) => dot.addEventListener('click', () => show(index)));
     toggle.addEventListener('click', () => {
       paused = !paused;
       toggle.classList.toggle('is-paused', paused);
@@ -92,7 +93,8 @@
     controls.addEventListener('keydown', event => {
       if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
         event.preventDefault();
-        turn(event.key === 'ArrowRight' ? 1 : -1, true);
+        turn(event.key === 'ArrowRight' ? 1 : -1);
+        if (event.target.matches('.pinned-dot')) dots[current].focus();
       }
     });
 
