@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="290" viewBox="0 0 360 290" preserveAspectRatio="none">
+  <defs>
+    <radialGradient id="wash">
+      <stop offset=".60" stop-color="white"/>
+      <stop offset=".79" stop-color="white" stop-opacity=".88"/>
+      <stop offset=".92" stop-color="white" stop-opacity=".35"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="bleed" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence baseFrequency=".029 .043" numOctaves="3" seed="9" result="grain"/>
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="44" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <ellipse cx="180" cy="145" rx="176" ry="141" fill="url(#wash)" filter="url(#bleed)"/>
+</svg>
