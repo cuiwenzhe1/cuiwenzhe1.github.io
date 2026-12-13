@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 480" preserveAspectRatio="none" fill="#292d2b">
+  <defs>
+    <filter id="ink" x="-12%" y="-20%" width="124%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency=".58" numOctaves="2" seed="7" result="paper"/>
+      <feDisplacementMap in="SourceGraphic" in2="paper" scale="1.9" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="0" y1="-5" x2="0" y2="43">
+      <stop offset="0" stop-color="#3f4540" stop-opacity=".88"/>
+      <stop offset=".38" stop-color="#353b38"/>
+      <stop offset=".57" stop-color="#414842" stop-opacity=".83"/>
+      <stop offset=".73" stop-color="#555953" stop-opacity=".54"/>
+      <stop offset="1" stop-color="#66655c" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="wash" x="-12%" y="-48%" width="124%" height="205%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".12 .62" numOctaves="2" seed="14" result="paper"/>
+      <feDisplacementMap in="SourceGraphic" in2="paper" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation=".55 .44" result="line"/>
+      <feGaussianBlur stdDeviation="2.5 1.6" result="blur"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".32"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="line"/></feMerge>
+    </filter>
+    <filter id="wake" x="-25%" y="-100%" width="150%" height="300%">
+      <feTurbulence type="fractalNoise" baseFrequency=".027 .4" numOctaves="2" seed="6" result="ripple"/>
+      <feDisplacementMap in="SourceGraphic" in2="ripple" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation="2.5 .7"/>
+    </filter>
+  </defs>
+  <!-- 雁阵 -->
+  <g filter="url(#ink)" opacity=".81" transform="translate(978 61) rotate(-7)">
+    <path d="M0 7Q5 4 9 7Q15 0 21 2Q16 3 12 7L10 10Q6 6 0 7M35-8Q42-7 44-3Q49-9 57-8Q49-7 45 0L43 0Q41-5 35-8"/>
+    <path d="M49 19Q57 15 64 19Q69 13 79 14Q72 15 65 22L62 21Q60 17 49 19M78 2L85 3L89 7Q95 4 101 7Q96 6 89 9Q83 3 78 2"/>
+    <path d="M97 26Q103 23 108 26Q114 20 120 21Q114 22 108 28L106 28Q103 25 97 26M133 5Q136 4 140 7Q144 3 149 5Q145 5 140 9Z" opacity=".65"/>
+  </g>
+  <!-- 乌篷、撑篙人和水面倒影 -->
+  <g transform="translate(382 399) scale(.78)" opacity=".65">
+    <g filter="url(#wake)" opacity=".36">
+      <path d="M-106 33Q-6 28 15 29L87 28L144 25L87 31L74 34L38 35ZM15 38L70 35L82 39L46 41L36 39ZM9 46L58 43L63 47L43 49ZM26 54L58 51L62 54Z"/>
+      <path opacity=".54" d="M44 27L80 29L74 40L60 38L44 43ZM17 31L35 31L26 48L19 53L23 44Z"/>
+    </g>
+    <g filter="url(#wash)" fill="url(#fade)">
+    <path d="M0 19Q22 24 52 22Q84 22 96 16Q92 22 86 25L66 28L25 28Q12 28 0 19"/>
+    <path d="M42 22Q41 11 48 8L73 8Q80 11 79 21L58 22Q60 14 53 10Q58 15 56 22Z"/>
+    <path d="M42 22L39 21Q41 12 47 10Q43 15 42 22M68 8Q75 14 73 22L75 22Q75 12 68 8" opacity=".65"/>
+    <path d="M21 23L26 15L26 9L22 4Q23-1 27 1L32 7L35 14L32 14L37 23L33 23L28 16L25 23Z"/>
+    <path d="M22 3L19-1L24-3L26 2M13 0L20-6L28-5L30-4Z"/>
+    <path d="M25 4L17 11L12 9L11 11L18 14L26 10L29 4M17-1L18 0L-3 40Z"/>
+    </g>
+    <g opacity=".33" filter="url(#wash)">
+      <path d="M-47 28L34 27L16 29ZM-15 33L49 31L88 32L42 33ZM61 28L130 27L83 29ZM72 35L127 34L82 36Z"/>
+      <path d="M16 36L64 34L70 36L53 37L60 38L31 38L39 36ZM-35 41L49 40L29 42ZM47 42L84 41L69 43ZM35 46L62 45L52 47Z" opacity=".64"/>
+      <path d="M-119 31L-19 30L-45 32ZM-98 48L8 47L-15 48ZM97 39L170 38L117 40ZM51 52L123 50L82 52Z" opacity=".5"/>
+    </g>
+  </g>
+</svg>

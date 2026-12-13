@@ -11,6 +11,14 @@
     if (!path || !nodes.length) return;
 
     var length = path.getTotalLength();
+    var viewBox = path.ownerSVGElement.viewBox.baseVal;
+    var hint = root.querySelector('.timeline-hint');
+    var defaultHint = hint.textContent;
+
+    function preview(node) {
+      hint.textContent = node ? node.getAttribute('aria-label') : defaultHint;
+      hint.classList.toggle('is-preview', !!node);
+    }
 
     function show(index) {
       nodes.forEach(function (node, i) {
@@ -29,10 +37,27 @@
     nodes.forEach(function (node, i) {
       var t = nodes.length === 1 ? 0.5 : (i + 0.5) / nodes.length;
       var point = path.getPointAtLength(t * length);
-      node.style.left = (point.x / 1000 * 100) + '%';
-      node.style.top = (point.y / 260 * 100) + '%';
-      node.classList.toggle('is-below', i % 2 === 1);
+      node.style.left = (point.x / viewBox.width * 100) + '%';
+      node.style.top = (point.y / viewBox.height * 100) + '%';
+      node.addEventListener('mouseenter', function () { preview(node); });
+      node.addEventListener('mouseleave', function () { preview(null); });
+      node.addEventListener('focus', function () { preview(node); });
+      node.addEventListener('blur', function () { preview(null); });
       node.addEventListener('click', function () { show(i); });
+      node.addEventListener('keydown', function (event) {
+        if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        var next;
+        switch (event.key) {
+          case 'ArrowLeft': next = Math.max(0, i - 1); break;
+          case 'ArrowRight': next = Math.min(nodes.length - 1, i + 1); break;
+          case 'Home': next = 0; break;
+          case 'End': next = nodes.length - 1; break;
+          default: return;
+        }
+        event.preventDefault();
+        nodes[next].focus();
+        show(next);
+      });
     });
 
     show(nodes.length - 1);

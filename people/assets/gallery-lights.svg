@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <linearGradient id="housing">
+      <stop stop-color="#080b0e"/>
+      <stop offset=".18" stop-color="#292e32"/>
+      <stop offset=".32" stop-color="#414344"/>
+      <stop offset=".6" stop-color="#161a1e"/>
+      <stop offset=".95" stop-color="#090b0e"/>
+      <stop offset="1" stop-color="#555452"/>
+    </linearGradient>
+    <linearGradient id="track">
+      <stop stop-color="#636875" stop-opacity="0"/>
+      <stop offset=".17" stop-color="#6d7279"/>
+      <stop offset=".52" stop-color="#373e46"/>
+      <stop offset=".85" stop-color="#5a626c"/>
+      <stop offset="1" stop-color="#535969" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glare">
+      <stop stop-color="#fff" stop-opacity=".96"/>
+      <stop offset=".15" stop-color="#fff" stop-opacity=".61"/>
+      <stop offset=".4" stop-color="#fff" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="falloff" x2="0" y2="1">
+      <stop stop-color="white" stop-opacity=".93"/>
+      <stop offset=".05" stop-color="white" stop-opacity=".58"/>
+      <stop offset=".22" stop-color="white" stop-opacity=".31"/>
+      <stop offset=".62" stop-color="white" stop-opacity=".11"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="beam" maskUnits="userSpaceOnUse" x="-300" y="-6" width="600" height="550">
+      <path d="M-10 -2 L-238 540 H238 L10 -2Z" fill="url(#falloff)"/>
+    </mask>
+    <filter id="diffuse" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="21"/>
+    </filter>
+    <filter id="penumbra" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <filter id="dust" x="0" y="0" width="100%" height="100%">
+      <feTurbulence baseFrequency=".46" numOctaves="2" seed="17"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 9 -6"/>
+    </filter>
+    <!-- 每个灯头以轨道转轴为原点。只模糊光锥，保留灯口及外壳的轮廓。 -->
+    <g id="light">
+      <rect x="-6" y="-4" width="12" height="13" rx="2" fill="url(#housing)"/>
+      <rect x="-12" y="6" width="24" height="31" rx="4" fill="url(#housing)"/>
+      <path d="M-11 30 Q0 33 11 30" stroke="#97918a" opacity=".4"/>
+      <ellipse cy="36" rx="12" ry="4.5" fill="#17191c" stroke="#8b8479"/>
+      <g transform="translate(0 37)" fill="currentColor">
+        <g filter="url(#diffuse)" opacity=".77">
+          <rect x="-260" y="-3" width="520" height="545" mask="url(#beam)"/>
+        </g>
+        <g filter="url(#penumbra)" opacity=".34" transform="scale(.76 1)">
+          <rect x="-260" y="-3" width="520" height="545" mask="url(#beam)"/>
+        </g>
+        <rect x="-200" width="400" height="410" filter="url(#dust)" mask="url(#beam)" opacity=".56"/>
+        <ellipse cy="2" rx="64" ry="33" fill="url(#glare)" opacity=".42"/>
+        <ellipse rx="11" ry="3.7"/>
+        <ellipse rx="9.5" ry="2.7" fill="#fff"/>
+      </g>
+    </g>
+  </defs>
+  <path d="M0 4H1200" stroke="url(#track)" stroke-width="7" opacity=".25"/>
+  <path d="M0 1H1200M0 9H1200" stroke="url(#track)" opacity=".6"/>
+  <path d="M170 6h36M675 6h36M1018 6h36" stroke="#343940" stroke-width="9"/>
+  <use xlink:href="#light" transform="translate(188 10) rotate(-14)" color="#ffe0b1"/>
+  <use xlink:href="#light" transform="translate(693 10) rotate(-25)" color="#d1ebff"/>
+  <use xlink:href="#light" transform="translate(1036 10) rotate(24)" color="#ffe4bd"/>
+</svg>

@@ -1,10 +1,10 @@
 :root {
   color-scheme: dark;
-  --page-ink: #090f17;
-  --paper: #f0eee6;
-  --muted: #bccbc6;
-  --focus: #a9e8d2;
-  --gallery-width: 76rem;
+  --page-ink: #06090f;
+  --paper: #f5f1e7;
+  --muted: #c5c9cd;
+  --focus: #eac797;
+  --gallery-width: min(90rem, 145vh);
   --gallery-gutter: clamp(1.5rem, 6vw, 5rem);
   font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
   color: var(--paper);
@@ -14,87 +14,93 @@
 *, *::before, *::after { box-sizing: border-box; }
 body, h1, h2, p { margin: 0; }
 body {
-  container-type: inline-size;
-  background: radial-gradient(ellipse at 68% 0, #182538, transparent 41rem);
-}
-
-.gallery-page {
-  width: min(var(--gallery-width), calc(100% - 2 * var(--gallery-gutter)));
-  margin-inline: auto;
-  padding-bottom: 3.5rem;
-}
-
-.gallery-header {
-  --nav-gutter: clamp(1.6rem, 4vw, 4rem);
   position: relative;
   isolation: isolate;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  min-height: clamp(7rem, 13vh, 9rem);
-  padding-inline: var(--nav-gutter);
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 54% 48% at 50% 0, #1c2026, transparent),
+    linear-gradient(#090c12, #0d1623 53%, var(--page-ink) 93%);
 }
+
+/* 两层不同间距的星光仅留在展厅两翼。 */
 .gallery-sky {
   position: absolute;
-  inset: 0 0 -1.8rem;
-  z-index: -1;
+  inset: 0;
   overflow: hidden;
+  z-index: -1;
   pointer-events: none;
-  mask-image: linear-gradient(#000 0 56%, transparent);
+  mask-image: linear-gradient(90deg, #000 3%, transparent 28% 72%, #000 97%);
   background:
-    radial-gradient(circle at 3% 25%, #c8dbfa8a 0 .75px, transparent 1.8px),
-    radial-gradient(circle at 9% 62%, #b8e7ee87 0 .9px, transparent 1.8px),
-    radial-gradient(circle at 14% 30%, #e2edff70 0 1px, transparent 2px),
-    radial-gradient(circle at 20% 12%, #cbdcff6b 0 .7px, transparent 1.55px),
+    radial-gradient(ellipse 19% 33% at 5% 48%, #3c5e9138, transparent),
+    radial-gradient(ellipse 13% 26% at 94% 25%, #4b528545, transparent),
+    radial-gradient(ellipse 22% 38% at 97% 63%, #1c4c6845, transparent);
+}
+.gallery-sky::before, .gallery-sky::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  mask-image: linear-gradient(transparent, #000 20% 62%, transparent 94%);
+  background:
+    radial-gradient(circle at 3% 25%, #c8dbfa8a 0 .65px, transparent 1.7px),
+    radial-gradient(circle at 9% 62%, #b8e7ee87 0 .8px, transparent 1.6px),
+    radial-gradient(circle at 14% 30%, #e2edff70 0 .75px, transparent 1.6px),
+    radial-gradient(circle at 20% 12%, #cbdcff6b 0 .6px, transparent 1.4px),
     radial-gradient(circle at 26% 58%, #a8c4ff6d 0 .8px, transparent 1.75px),
-    radial-gradient(circle at 31% 26%, #d6e8ff9e 0 1px, transparent 2.15px),
-    radial-gradient(circle at 37% 14%, #d0f4ff76 0 .7px, transparent 1.6px),
-    radial-gradient(circle at 42% 69%, #cbdcff66 0 .85px, transparent 2px),
-    radial-gradient(circle at 49% 16%, #e0ecff8a 0 1px, transparent 2px),
+    radial-gradient(circle at 31% 26%, #d6e8ff9e 0 1px, transparent 1.8px),
+    radial-gradient(circle at 31% 26%, #90b5ff45 0, transparent 7px),
+    radial-gradient(circle at 37% 84%, #d0f4ff76 0 .7px, transparent 1.6px),
+    radial-gradient(circle at 42% 69%, #cbdcff66 0 .75px, transparent 1.7px),
+    radial-gradient(circle at 49% 16%, #e0ecff8a 0 .7px, transparent 1.5px),
     radial-gradient(circle at 56% 75%, #b2e4f76f 0 .9px, transparent 1.8px),
     radial-gradient(circle at 62% 22%, #e4e9ff9c 0 .9px, transparent 1.9px),
     radial-gradient(circle at 69% 57%, #c4daff87 0 .95px, transparent 1.9px),
     radial-gradient(circle at 74% 13%, #d8eaffad 0 1px, transparent 2.1px),
     radial-gradient(circle at 80% 42%, #caebfa87 0 .75px, transparent 1.8px),
-    radial-gradient(circle at 86% 20%, #c8d9ff8d 0 .75px, transparent 1.75px),
+    radial-gradient(circle at 86% 92%, #c8d9ff8d 0 .75px, transparent 1.75px),
     radial-gradient(circle at 93% 58%, #d7e4ff98 0 .9px, transparent 1.95px),
     radial-gradient(circle at 97% 26%, #a8d0ee80 0 .8px, transparent 1.8px);
+  background-size: 317px 373px, 421px 269px, 373px 307px, 197px 403px, 387px 331px,
+                   443px 491px, 443px 491px;
 }
-.gallery-sky::before {
-  content: "";
-  position: absolute;
-  inset: -3.2rem 6% 8%;
-  background:
-    radial-gradient(ellipse 32% 28% at 43% 50%, #7b76bb5c, transparent 91%),
-    radial-gradient(ellipse 34% 32% at 67% 43%, #509bbe54, transparent 88%),
-    radial-gradient(ellipse 23% 22% at 79% 32%, #6c91c03d, transparent 92%);
-  filter: blur(13px);
-  transform: rotate(-4deg);
+.gallery-sky::after {
+  inset: -25% 0;
+  background-size: 183px 229px;
+  opacity: .42;
+  transform: scale(-1) skewY(13deg);
+}
+
+.gallery-page, .gallery-header {
+  width: min(var(--gallery-width), calc(100% - 2 * var(--gallery-gutter)));
+  margin-inline: auto;
+}
+
+.gallery-header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  min-height: clamp(4.5rem, 9.5vh, 7rem);
 }
 .gallery-heading {
   display: flex;
   align-items: center;
-  gap: .82rem;
-  margin-inline-start: calc(max(var(--gallery-gutter), (100cqw - var(--gallery-width)) / 2) - var(--nav-gutter));
-  font-size: 1.45rem;
-  font-weight: 650;
-  letter-spacing: .1em;
+  gap: .8rem;
+  font: 600 1.5rem/1.4 "Songti SC", SimSun, serif;
+  letter-spacing: .17em;
   white-space: nowrap;
 }
 .gallery-heading::before {
   content: "";
-  flex: none;
-  width: .64rem;
-  height: .64rem;
+  width: .53rem;
+  height: .53rem;
   background: var(--focus);
   transform: rotate(45deg);
+  box-shadow: 0 0 14px #ffd39059;
 }
 .gallery-motto {
-  color: #e8e9f4;
-  font: 500 clamp(1rem, 1.3vw, 1.35rem)/1.65 "Noto Serif CJK SC", "Songti SC", SimSun, serif;
-  letter-spacing: .115em;
+  color: #dbd6cd;
+  font: 500 clamp(.95rem, 1.23vw, 1.25rem)/1.65 "Noto Serif CJK SC", "Songti SC", SimSun, serif;
+  letter-spacing: .15em;
   text-align: center;
-  text-shadow: 0 0 1.5rem #a0b4f35a;
 }
 .gallery-nav {
   display: flex;
@@ -104,15 +110,14 @@ body {
   font-size: .9rem;
   white-space: nowrap;
 }
-.gallery-nav a { color: #cbd9ea; text-decoration: none; }
+.gallery-nav a { color: #d6dbdf; text-decoration: none; }
 .gallery-nav a:last-child {
-  padding: .53rem .74rem;
-  border: 1px solid #bdd1ed53;
-  border-radius: .18rem;
+  padding-left: clamp(.85rem, 2vw, 2rem);
+  border-left: 1px solid #e8d9bf45;
 }
-.gallery-nav a:hover { color: #fcfbff; text-decoration: underline; text-underline-offset: .26em; }
+.gallery-nav a:hover { color: var(--focus); text-decoration: underline; text-underline-offset: .33em; }
 .gallery-nav a:focus-visible {
-  outline: 2px solid #c4d7ff;
+  outline: 2px solid var(--focus);
   outline-offset: .24rem;
 }
 
@@ -121,9 +126,10 @@ body {
   gap: clamp(1.7rem, 5vh, 3.25rem);
 }
 .poster {
-  --poster-accent: #a5e3cf;
-  --poster-core: #0c2225;
-  --poster-edge: #0a1518;
+  position: relative;
+  --poster-accent: var(--focus);
+  --poster-core: #1a2830;
+  --poster-edge: #0c1016;
   scroll-margin-top: 1.25rem;
 }
 .poster--aurora {
@@ -145,28 +151,29 @@ body {
   color: inherit;
   text-decoration: none;
 }
-.poster-frame::before {
+/* 墙面在两端隐入夜色，地面的反光与灯位在同一坐标系内。 */
+.poster-frame::before, .poster-frame::after {
   content: "";
   position: absolute;
-  inset: 0 auto 0 50%;
   z-index: -1;
-  width: 100cqw;
-  translate: -50% 0;
   pointer-events: none;
+}
+.poster-frame::before {
+  inset: 0;
   background:
-    radial-gradient(ellipse at 73% 40%, color-mix(in srgb, var(--poster-accent) 31%, transparent), transparent 58%),
-    radial-gradient(ellipse at 15% 62%, color-mix(in srgb, var(--poster-accent) 12%, transparent), transparent 52%),
-    linear-gradient(108deg, var(--poster-edge) 19%, var(--poster-core) 71%, var(--poster-edge));
-  mask-image: linear-gradient(90deg, transparent, #000 24%, #000 77%, transparent);
+    radial-gradient(ellipse 30% 62% at 71% 46%, #67828b94, transparent),
+    radial-gradient(ellipse 28% 63% at 25% 44%, #bc925f42, transparent),
+    linear-gradient(0deg, var(--page-ink), transparent 33% 72%, #07090efa),
+    linear-gradient(106deg, var(--poster-edge) 28%, var(--poster-core) 74%, var(--poster-edge));
+  mask-image: linear-gradient(90deg, transparent, #000 18% 82%, transparent);
 }
 .poster-frame::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
-  border-block: 1px solid color-mix(in srgb, var(--poster-accent) 27%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+  inset: 96% 0 -9%;
+  background:
+    radial-gradient(ellipse 24% 36% at 26% 38%, #e5b57726, transparent),
+    radial-gradient(ellipse 31% 41% at 72% 38%, #bfeaff2b, transparent),
+    linear-gradient(transparent 33%, #bcc4cd29 34%, #151921 36%, transparent 99%);
+  mask-image: linear-gradient(90deg, transparent, #000 22% 76%, transparent);
 }
 .poster-link:focus-visible {
   outline: 2px solid var(--poster-accent);
@@ -177,34 +184,72 @@ body {
   inset: 0;
   overflow: hidden;
   pointer-events: none;
-  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6% 94%, transparent);
 }
 .poster-art::before {
   content: "";
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(0deg, transparent calc(100% - 1px), #b6dfd626 0),
-    linear-gradient(90deg, transparent calc(100% - 1px), #b6dfd626 0);
-  background-size: 4rem 4rem;
-  mask-image: radial-gradient(ellipse at 77% 44%, #000 15%, transparent 69%);
+  background: url("assets/gallery-lights.svg") center / contain no-repeat;
 }
-.poster-art::after {
+/* 右侧灯下的展照，放在彩色主肖像后面。 */
+.wall-print {
+  position: absolute;
+  left: 75%;
+  top: 12.1%;
+  width: 18.3%;
+  height: 35.4%;
+  padding: .44%;
+  border: 1px solid #a3978159;
+  outline: 2px solid #101519;
+  background: linear-gradient(143deg, #bfb5a1, #7e796e 48%, #66655e);
+  box-shadow: 0 -3px 0 #9a948657, 0 3px 3px 2px #101518d6, 2px 10px 20px #0007;
+  opacity: .49;
+  filter: blur(.45px);
+}
+.negative {
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  background: #232323;
+}
+.negative img {
+  position: absolute;
+  width: 249%;
+  right: -10.3%;
+  top: -1.8%;
+  filter: grayscale(1) sepia(.1) brightness(.87) contrast(.91);
+}
+.negative::after {
   content: "";
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(90deg, var(--poster-edge) 0%, color-mix(in srgb, var(--poster-edge) 68%, transparent) 31%, transparent 66%),
-    linear-gradient(0deg, var(--page-ink) 0%, transparent 30%);
+  box-shadow: inset 0 1px 4px #0007;
+  background: linear-gradient(112deg, #ffda9f24, transparent 54%, #05132622),
+    linear-gradient(180deg, transparent 58%, #101b2399);
 }
+.print-caption {
+  position: absolute;
+  right: 1.2%;
+  bottom: -8.3%;
+  display: flex;
+  align-items: center;
+  gap: 1.2em;
+  white-space: nowrap;
+  font: 400 clamp(11px, .77vw, 13px)/1.45 Georgia, SimSun, serif;
+  color: #96a1aa;
+}
+.print-caption span { color: #a6a39d; letter-spacing: .06em; }
+.print-caption a { color: inherit; text-decoration: none; }
+.print-caption a:hover, .print-caption a:focus-visible { color: #ffe2ae; text-decoration: underline; }
 .poster-image {
   position: absolute;
   display: block;
-  right: -1.5%;
-  bottom: -8%;
-  width: 60%;
+  right: 1%;
+  bottom: -6%;
+  width: 54%;
   height: auto;
-  mask-image: linear-gradient(180deg, #000 72%, transparent 99%);
+  mask-image: linear-gradient(180deg, #000 63%, #000b 79%, transparent 94%);
 }
 .poster-art--scene .poster-image {
   inset: 0;
@@ -218,18 +263,36 @@ body {
   inset: 0;
   z-index: 1;
   opacity: 0;
-  background: linear-gradient(115deg, transparent 43%, #c6faf02a 52%, transparent 61%);
+  background: radial-gradient(ellipse 23% 66% at 63% 18%, #ceeaff3b, transparent);
 }
 .poster-copy {
   position: relative;
   z-index: 2;
-  width: 57%;
-  padding-left: clamp(1.7rem, 6.3vw, 6rem);
+  width: 53%;
+  padding: 5% 0 0 8%;
 }
+.poster-label {
+  display: flex;
+  gap: 1.2em;
+  align-items: center;
+  margin-bottom: 1.5em;
+  font: 500 clamp(.73rem, .93vw, .94rem)/1.4 "Segoe UI", sans-serif;
+  color: var(--poster-accent);
+  text-transform: uppercase;
+  letter-spacing: .21em;
+}
+.poster-label span {
+  display: inline-flex;
+  gap: 1.2em;
+  align-items: center;
+  font-family: Georgia, serif;
+  font-size: 1.15em;
+}
+.poster-label span::after { content: ""; width: 3.5em; height: 1px; background: currentColor; opacity: .65; }
 .poster-name {
-  font-size: clamp(3.1rem, 7.9vw, 9.1rem);
+  font-size: clamp(3.1rem, min(7.9vw, 13vh), 8.7rem);
   line-height: .86;
-  letter-spacing: -.072em;
+  letter-spacing: -.037em;
   font-weight: 790;
   text-shadow: 0 .15rem 1.6rem #09141658;
 }
@@ -248,36 +311,37 @@ body {
 .poster-action {
   display: inline-flex;
   align-items: center;
-  gap: .6rem;
+  gap: 1.3rem;
   margin-top: clamp(1.3rem, 2.4vw, 2.1rem);
-  padding: .7rem 1rem;
-  border: 1px solid var(--poster-accent);
-  border-radius: .17rem;
+  padding-block: .6rem;
+  border-bottom: 1px solid #eac79788;
   color: var(--poster-accent);
-  background: #07141680;
-  font-size: .93rem;
+  letter-spacing: .15em;
+  font-size: .98rem;
 }
-.poster-action::before {
+.poster-action::after {
   content: "";
-  width: .26rem;
-  height: .85rem;
+  width: 2.4rem;
+  height: .6rem;
   background: currentColor;
+  clip-path: polygon(0 44%, 93% 44%, 80% 0, 85% 0, 100% 52%, 85% 100%, 80% 100%, 93% 58%, 0 58%);
 }
 .poster-link:hover .poster-action, .poster-link:focus-visible .poster-action {
-  color: #071416;
-  background: var(--poster-accent);
+  color: var(--paper);
+  border-color: currentColor;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .poster.is-in-view .poster-image { animation: develop-portrait .9s cubic-bezier(.18,.65,.26,1) both; }
-  .poster.is-in-view .poster-light { animation: pass-sweep .88s ease-out both; }
+  .poster.is-in-view .poster-image { animation: develop-portrait 1.15s ease-out both; }
+  .poster.is-in-view .poster-light { animation: light-up 1.4s ease-out both; }
+  .poster-action::after { transition: transform .35s; }
+  .poster-link:hover .poster-action::after { transform: translateX(.35rem); }
 }
 @keyframes develop-portrait {
-  from { clip-path: inset(0 0 0 32%); opacity: .38; transform: translateX(2%); }
-  to { clip-path: inset(0); opacity: 1; transform: translateX(0); }
+  from { opacity: .24; }
+  to { opacity: 1; }
 }
-@keyframes pass-sweep {
-  0% { opacity: 0; transform: translateX(38%); }
-  30% { opacity: .8; }
-  100% { opacity: 0; transform: translateX(-54%); }
+@keyframes light-up {
+  0%, 100% { opacity: 0; }
+  34% { opacity: 1; }
 }

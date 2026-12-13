@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="我想记住的人，以及他们做过的事。">
   <title>人物志</title>
-  <link rel="stylesheet" href="gallery.css">
+  <link rel="stylesheet" href="gallery.css?v=2">
   <script defer src="gallery.js"></script>
 </head>
 <body>
+  <div class="gallery-sky" aria-hidden="true"></div>
   <header class="gallery-header" id="top">
-    <div class="gallery-sky" aria-hidden="true"></div>
     <h1 class="gallery-heading">人物志</h1>
     <p class="gallery-motto">人类的勇气与坚毅，永刻与星空之下。</p>
     <nav class="gallery-nav" aria-label="人物志导航">
@@ -23,10 +23,16 @@
       <article class="poster" id="linus">
         <a class="poster-frame poster-link" href="./linus/index.html" aria-labelledby="linus-name linus-action">
           <div class="poster-art" aria-hidden="true">
+            <div class="wall-print">
+              <div class="negative">
+                <img src="assets/linus-tianjin-2012.jpg" alt="" fetchpriority="low">
+              </div>
+            </div>
             <img class="poster-image" src="assets/linus-portrait.webp" width="1254" height="1254" alt="" fetchpriority="high">
             <div class="poster-light"></div>
           </div>
           <div class="poster-copy">
+            <p class="poster-label" lang="en"><span>Nº 01</span> Linux &nbsp;/&nbsp; Git</p>
             <h2 class="poster-name" id="linus-name" lang="en">Linus<br>
               Torvalds<span>.</span>
             </h2>
@@ -34,6 +40,11 @@
             <span class="poster-action" id="linus-action">查看故事</span>
           </div>
         </a>
+        <div class="print-caption">
+          <span>天津，2012</span>
+          <a href="https://commons.wikimedia.org/wiki/File:Linus_Torvalds_at_the_Annual_Meeting_of_the_New_Champions_in_Tianjin,_China_2012.jpg" target="_blank" rel="noopener noreferrer" title="Strategic Shifts: The Future of Information Technologies">World Economic Forum</a>
+          <a href="https://creativecommons.org/licenses/by-sa/2.0/" rel="license noopener noreferrer" target="_blank">CC BY-SA 2.0 · 裁切调色</a>
+        </div>
       </article>
     </section>
   </main>
