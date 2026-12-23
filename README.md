@@ -1,30 +1,29 @@
-# cuiwenzhe1.github.io
+# [cwzbb's blog](https://cuiiii.com/)
 
-> ⚠️ **这是自动生成的部署产物，请勿直接修改本仓库的任何文件。**
-> 你在这里做的改动会在下一次部署时被完全覆盖。
+我是小崔，信息安全专业在读。这里写我做靶场时卡住的地方、备考时走过的弯路，也记录自己写的小工具。
 
-## 这个仓库是什么
+[文章归档](https://cuiiii.com/archives/) · [人物志](https://cuiiii.com/people/) · [作品集](https://cuiiii.com/projects/) · [关于本站](https://cuiiii.com/site/about/) · [留言板](https://cuiiii.com/comments/)
 
-这是 [cwzbb's blog](https://cuiwenzhe1.github.io) 的**构建产物**——由 Hexo 把 Markdown、模板、样式编译成的静态 HTML / CSS / 图片。
+## 最近文章
 
-它的内容全部由博客**源码仓库**自动生成：
+- 2026-12-20　[FoloMind 拾页：让AI翻到那一页](<https://cuiiii.com/2026/12/20/folomind/>)
+- 2026-10-30　[cmc备考总结暨考研数学一轮复习](<https://cuiiii.com/2026/10/30/cmc%E5%A4%87%E8%80%83%E6%80%BB%E7%BB%93%E6%9A%A8%E8%80%83%E7%A0%94%E6%95%B0%E5%AD%A6%E4%B8%80%E8%BD%AE%E5%A4%8D%E4%B9%A0/>)
+- 2026-10-20　[php学习](<https://cuiiii.com/2026/10/20/php%E5%AD%A6%E4%B9%A0/>)
 
-```
-源码仓库（私有）  ──push──▶  GitHub Actions  ──构建──▶  本仓库  ──▶  https://cuiwenzhe1.github.io
-```
+## 最近改了什么
 
-## 想改内容？
+- 2026-12-23　**在 GitHub 看博客更新**　打开博客的公开仓库，就能看到最近三篇文章和三次站点更新。
+- 2026-12-13　**人物志与建设进程改版**　人物志展厅换成双照排版，建设进程用薄雾山水作背景，沿途的节点标题改为竖排。
+- 2026-12-11　**关于本站与留言板**　新增水墨「关于本站」，留言板开放，作品集更新为 HotO2。
 
-**不要在这个仓库里改。** 正确做法是去改源码仓库，然后推送——本仓库会在 1–2 分钟内自动更新。
+[查看完整建设进程](https://cuiiii.com/site/time/)
 
-## 想回退？
+## 逛逛博客
 
-同样在源码仓库里用 `git revert` 回退，重新部署后本仓库会同步。
-
-## 本仓库丢失/被清空怎么办
-
-不影响任何东西。源码仓库里重跑一次部署流程就能完整重建。**真正的数据在源码仓库，这个仓库是"成品"，随时可以重新生产。**
+- **墨历**　首页侧栏里，日期下的墨点代表当天发过文章。翻到过去的月份，点日期就能读。
+- **[人物志](https://cuiiii.com/people/linus/)**　从展厅走进 Linus Torvalds 的故事，看看 Linux 和 Git 是怎么开始的。
+- **[HotO2 热氧](https://cuiiii.com/projects/hoto2/)**　我写的选题工具。看到值得试的开源项目，可以把出处、问题和草稿一起存到本地。
 
 ---
 
-技术栈：Hexo 8 + Butterfly 5.7.0 · 托管于 GitHub Pages
+本站用 Hexo 和 Butterfly 搭建。这个仓库保存 [GitHub Pages 镜像](https://cuiwenzhe1.github.io/) 的静态文件，每次发布时自动更新。文章下方可以评论，站点建议欢迎写在[留言板](https://cuiiii.com/comments/)。
